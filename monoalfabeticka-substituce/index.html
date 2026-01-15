@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monoalfabetická substituce – Simulátor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Monoalfabetická substituce</h1>
+            <p class="subtitle">26! kombinací – a přesto prolomena frekvenční analýzou</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="controls">
+                    <div class="mode-switch">
+                        <button id="encryptBtn" class="active">Šifrovat</button>
+                        <button id="decryptBtn">Dešifrovat</button>
+                    </div>
+                    <button id="randomKeyBtn" class="random-btn">🎲 Náhodný klíč</button>
+                </section>
+
+                <section class="key-section">
+                    <h2>Substituční tabulka (klíč)</h2>
+                    <div class="key-table">
+                        <div class="key-row original">
+                            <span class="label">Původní:</span>
+                            <div id="originalAlphabet" class="alphabet"></div>
+                        </div>
+                        <div class="key-row substitution">
+                            <span class="label">Náhrada:</span>
+                            <div id="substitutionAlphabet" class="alphabet editable"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="text-areas">
+                    <div class="text-box">
+                        <label for="inputText">Vstup:</label>
+                        <textarea id="inputText" placeholder="Zadejte text...">AHOJ JAK SE MAS DNES JE KRASNY DEN A SLUNCE SVITI</textarea>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="text-box">
+                        <label for="outputText">Výstup:</label>
+                        <textarea id="outputText" readonly></textarea>
+                    </div>
+                </section>
+
+                <section class="info-panel">
+                    <h3>📖 Jak to funguje?</h3>
+                    <p>Každé písmeno abecedy je nahrazeno jiným písmenem. Klíč je celá permutace abecedy – tedy <code>26! ≈ 4×10²⁶</code> možností.</p>
+                    <p><strong>Slabina:</strong> Frekvence písmen zůstává zachována. V češtině je nejčastější E, A, O, N...</p>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="frequency-section">
+                    <h2>Frekvenční analýza</h2>
+                    <p class="freq-hint">Porovnej nejčastější písmena v šifře s češtinou:</p>
+                    <div class="freq-table-container">
+                        <table class="freq-table">
+                            <thead>
+                                <tr>
+                                    <th>Pořadí</th>
+                                    <th class="col-cipher">Šifra</th>
+                                    <th class="col-czech">Čeština</th>
+                                </tr>
+                            </thead>
+                            <tbody id="freqTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="decoder-section">
+                    <h2>🔓 Vyzkoušej si luštění!</h2>
+                    
+                    <div class="decoder-instructions">
+                        <p><strong>Postup:</strong> Porovnej frekvence v šifrovaném textu s češtinou. Nejčastější písmeno v šifře pravděpodobně odpovídá E nebo A.</p>
+                        <ol>
+                            <li>Klikni na šifrované písmeno (horní řádek)</li>
+                            <li>Napiš, jaké původní písmeno si myslíš, že to je</li>
+                            <li>Klikni „Použít" – tvůj tip se zobrazí ve spodním řádku</li>
+                        </ol>
+                    </div>
+
+                    <div class="decoder-controls">
+                        <span class="control-label">Vybrané:</span>
+                        <span id="selectedLetter" class="selected-letter">-</span>
+                        <span class="control-label">→ znamená:</span>
+                        <input type="text" id="decoderInput" maxlength="1" placeholder="?" disabled>
+                        <button id="applyDecoder" disabled>Použít</button>
+                        <button id="resetDecoder">Reset vše</button>
+                    </div>
+
+                    <div class="decoder-display">
+                        <div class="decoder-row">
+                            <span class="row-label">Šifra:</span>
+                            <div id="cipherRow" class="decoder-letters cipher-row"></div>
+                        </div>
+                        <div class="decoder-row">
+                            <span class="row-label">Luštění:</span>
+                            <div id="plainRow" class="decoder-letters plain-row"></div>
+                        </div>
+                    </div>
+
+                    <div class="decoder-mappings">
+                        <span class="mappings-label">Tvoje přiřazení:</span>
+                        <div id="mappingsList" class="mappings-list"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            Simulátor pro výuku kryptografie | FF UK 2025/26
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

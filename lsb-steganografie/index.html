@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSB Steganografie - Skrytí zprávy v obrázku</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>LSB Steganografie</h1>
+        <p class="subtitle">Skryjte tajnou zprávu do obrázku tak, že ji nikdo neuvidí</p>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="encode">Zakódovat zprávu</button>
+            <button class="tab" data-tab="decode">Dekódovat zprávu</button>
+        </div>
+
+        <!-- Zakódování -->
+        <div id="encode" class="tab-content active">
+            <div class="section">
+                <h2>1. Nahrajte obrázek</h2>
+                <div class="upload-area" id="upload-area-encode">
+                    <input type="file" id="image-input-encode" accept="image/*">
+                    <label for="image-input-encode">
+                        <span class="upload-icon">📁</span>
+                        <span>Klikněte nebo přetáhněte obrázek</span>
+                        <span class="upload-hint">Doporučeno: PNG formát</span>
+                    </label>
+                </div>
+                <div class="image-preview" id="preview-encode">
+                    <canvas id="canvas-original"></canvas>
+                    <p class="image-info" id="image-info-encode"></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>2. Napište tajnou zprávu</h2>
+                <textarea id="secret-message" placeholder="Napište zde svou tajnou zprávu..."></textarea>
+                <p class="char-count">Kapacita: <span id="capacity">0</span> znaků | Použito: <span id="used">0</span> znaků</p>
+            </div>
+
+            <div class="section">
+                <button id="encode-btn" class="btn primary" disabled>Zakódovat zprávu do obrázku</button>
+            </div>
+
+            <div class="section" id="result-section" style="display: none;">
+                <h2>3. Výsledek</h2>
+                <div class="result-images">
+                    <div class="result-image">
+                        <h3>Původní obrázek</h3>
+                        <canvas id="canvas-compare-original"></canvas>
+                    </div>
+                    <div class="result-image">
+                        <h3>Obrázek se zprávou</h3>
+                        <canvas id="canvas-encoded"></canvas>
+                    </div>
+                </div>
+                <button id="download-btn" class="btn success">Stáhnout obrázek se zprávou (PNG)</button>
+                
+                <div class="visualization-toggle">
+                    <button id="show-diff-btn" class="btn secondary">Zobrazit změněné bity</button>
+                </div>
+                <div id="diff-section" style="display: none;">
+                    <h3>Vizualizace změn</h3>
+                    <p class="diff-explanation">Červeně jsou zvýrazněny pixely, jejichž bity byly změněny. V reálném obrázku tyto změny nejsou viditelné.</p>
+                    <canvas id="canvas-diff"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dekódování -->
+        <div id="decode" class="tab-content">
+            <div class="section">
+                <h2>1. Nahrajte obrázek s ukrytou zprávou</h2>
+                <div class="upload-area" id="upload-area-decode">
+                    <input type="file" id="image-input-decode" accept="image/*">
+                    <label for="image-input-decode">
+                        <span class="upload-icon">📁</span>
+                        <span>Klikněte nebo přetáhněte obrázek</span>
+                    </label>
+                </div>
+                <div class="image-preview" id="preview-decode">
+                    <canvas id="canvas-decode"></canvas>
+                    <p class="image-info" id="image-info-decode"></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <button id="decode-btn" class="btn primary" disabled>Dekódovat zprávu</button>
+            </div>
+
+            <div class="section" id="decoded-section" style="display: none;">
+                <h2>2. Dekódovaná zpráva</h2>
+                <div class="decoded-message" id="decoded-message"></div>
+            </div>
+        </div>
+
+        <!-- Jak to funguje -->
+        <div class="section explanation">
+            <h2>Jak LSB steganografie funguje?</h2>
+            <div class="explanation-content">
+                <div class="explanation-step">
+                    <h3>1. Každý pixel má barvu</h3>
+                    <p>Obrázek se skládá z pixelů. Každý pixel má tři barevné složky: červenou (R), zelenou (G) a modrou (B). Každá složka je číslo od 0 do 255.</p>
+                </div>
+                <div class="explanation-step">
+                    <h3>2. Čísla jsou uložena binárně</h3>
+                    <p>Například hodnota 200 je binárně <code>11001000</code>. Poslední bit (0) je "nejméně významný" - LSB.</p>
+                </div>
+                <div class="explanation-step">
+                    <h3>3. Změna LSB je neviditelná</h3>
+                    <p>Když změníme <code>11001000</code> na <code>11001001</code>, hodnota se změní z 200 na 201. Rozdíl 0,4% - oko to nepozná.</p>
+                </div>
+                <div class="explanation-step">
+                    <h3>4. Do LSB schováme zprávu</h3>
+                    <p>Každý znak zprávy převedeme na 8 bitů. Tyto bity postupně uložíme do LSB jednotlivých barevných složek pixelů.</p>
+                </div>
+            </div>
+            
+            <div class="bit-demo">
+                <h3>Interaktivní ukázka</h3>
+                <div class="bit-demo-content">
+                    <div class="color-box">
+                        <div class="color-preview" id="color-preview"></div>
+                        <div class="color-values">
+                            <div class="color-row">
+                                <span class="color-label">R:</span>
+                                <span class="color-value" id="r-value">200</span>
+                                <span class="binary-value" id="r-binary">11001000</span>
+                            </div>
+                            <div class="color-row">
+                                <span class="color-label">G:</span>
+                                <span class="color-value" id="g-value">150</span>
+                                <span class="binary-value" id="g-binary">10010110</span>
+                            </div>
+                            <div class="color-row">
+                                <span class="color-label">B:</span>
+                                <span class="color-value" id="b-value">100</span>
+                                <span class="binary-value" id="b-binary">01100100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="color-box">
+                        <div class="color-preview" id="color-preview-modified"></div>
+                        <div class="color-values">
+                            <div class="color-row">
+                                <span class="color-label">R:</span>
+                                <span class="color-value" id="r-value-mod">201</span>
+                                <span class="binary-value" id="r-binary-mod">1100100<span class="changed-bit">1</span></span>
+                            </div>
+                            <div class="color-row">
+                                <span class="color-label">G:</span>
+                                <span class="color-value" id="g-value-mod">150</span>
+                                <span class="binary-value" id="g-binary-mod">1001011<span class="changed-bit">0</span></span>
+                            </div>
+                            <div class="color-row">
+                                <span class="color-label">B:</span>
+                                <span class="color-value" id="b-value-mod">101</span>
+                                <span class="binary-value" id="b-binary-mod">0110010<span class="changed-bit">1</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="bit-demo-caption">Původní pixel vs. pixel s ukrytými bity <code>101</code>. Vidíte rozdíl v barvě?</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigenèrova šifra – Simulátor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vigenèrova šifra</h1>
+            <p class="subtitle">Polyalfabetická šifra – 300 let „neprolomitelná"</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="controls">
+                    <div class="input-group">
+                        <label for="key">Klíč:</label>
+                        <input type="text" id="key" placeholder="např. HESLO" value="HESLO">
+                    </div>
+                    
+                    <div class="mode-switch">
+                        <button id="encryptBtn" class="active">Šifrovat</button>
+                        <button id="decryptBtn">Dešifrovat</button>
+                    </div>
+                </section>
+
+                <section class="text-areas">
+                    <div class="text-box">
+                        <label for="inputText">Vstup:</label>
+                        <textarea id="inputText" placeholder="Zadejte text...">TAJNA ZPRAVA</textarea>
+                    </div>
+                    
+                    <div class="arrow">→</div>
+                    
+                    <div class="text-box">
+                        <label for="outputText">Výstup:</label>
+                        <textarea id="outputText" readonly></textarea>
+                    </div>
+                </section>
+
+                <section class="visualization">
+                    <h2>Vizualizace</h2>
+                    <div id="stepByStep" class="step-by-step"></div>
+                </section>
+
+                <section class="info-panel how-it-works">
+                    <h3>📖 Jak to funguje?</h3>
+                    <ol>
+                        <li>Klíčové slovo se opakuje pod celou zprávou</li>
+                        <li>Každé písmeno klíče určuje posun (<code>A=0, B=1, C=2...</code>)</li>
+                        <li>Písmeno zprávy se posune o tolik pozic v abecedě</li>
+                        <li>Stejné písmeno se tak šifruje pokaždé jinak!</li>
+                    </ol>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="tabula-recta-section">
+                    <h2>Tabula Recta</h2>
+                    <p class="hint">Řádek = klíč, sloupec = zpráva → průsečík = šifra</p>
+                    <div id="tabulaRecta" class="tabula-recta"></div>
+                </section>
+
+                <section class="info-panel">
+                    <h3>🏛️ Historie</h3>
+                    <p><strong>1586</strong> – Blaise de Vigenère publikuje šifru</p>
+                    <p><strong>300 let</strong> – „le chiffre indéchiffrable"</p>
+                    <p><strong>1854</strong> – Charles Babbage ji prolamuje</p>
+                    <p><strong>1863</strong> – Friedrich Kasiski publikuje metodu</p>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            Simulátor pro výuku kryptografie | FF UK 2025/26
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diffie-Hellman – Simulátor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Diffie-Hellman</h1>
+            <p class="subtitle">Jak si dva lidé vytvoří společné tajemství přes nezabezpečený kanál</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <!-- O co jde -->
+                <section class="info-panel">
+                    <h3>🤔 O co vlastně jde?</h3>
+                    <p><strong>Situace:</strong> Alice chce poslat Bobovi tajnou zprávu přes internet. Aby ji zašifrovala, potřebují oba znát stejné tajné heslo (klíč).</p>
+                    <p><strong>Problém:</strong> Jak si to heslo předají? Když ho Alice pošle e-mailem, útočník ho přečte. Když ho řekne po telefonu, útočník ho uslyší. Každý komunikační kanál může být odposloucháván!</p>
+                    <p><strong>Zdánlivě neřešitelné:</strong> Abychom si mohli bezpečně vyměnit tajemství, musíme už mít společné tajemství. Ale abychom měli společné tajemství, musíme si ho nejdřív bezpečně vyměnit. Bludný kruh!</p>
+                    <p><strong>Geniální řešení (1976):</strong> Whitfield Diffie a Martin Hellman vymysleli způsob, jak si Alice a Bob vytvoří společný tajný klíč tak, že <em>celou jejich konverzaci může kdokoli odposlouchávat</em> – a přesto tajemství nezjistí!</p>
+                </section>
+
+                <!-- Barevná analogie -->
+                <section class="info-panel analogy">
+                    <h3>🎨 Vysvětlení pomocí barev</h3>
+                    <p>Než se pustíme do matematiky, představme si to na barvách. Klíčové pozorování:</p>
+                    <ul class="simple-list">
+                        <li><strong>Smíchat dvě barvy je snadné</strong> – to zvládne každý.</li>
+                        <li><strong>„Odmíchat" je zpět je prakticky nemožné</strong> – když vidíš zelenou, nedokážeš říct, že vznikla ze žluté a modré.</li>
+                    </ul>
+                    <div class="color-demo">
+                        <div class="color-item">
+                            <div class="color-circle yellow"></div>
+                            <span>Žlutá<br><small>(veřejná)</small></span>
+                        </div>
+                        <span class="op">+</span>
+                        <div class="color-item">
+                            <div class="color-circle blue"></div>
+                            <span>Modrá<br><small>(tajná)</small></span>
+                        </div>
+                        <span class="op">=</span>
+                        <div class="color-item">
+                            <div class="color-circle green"></div>
+                            <span>Zelená<br><small>(posíláme)</small></span>
+                        </div>
+                        <span class="op mystery">→ ???</span>
+                        <div class="color-item">
+                            <div class="color-circle unknown"></div>
+                            <span>Odmíchat?<br><small>Nejde!</small></span>
+                        </div>
+                    </div>
+                    <p class="note">A přesně tohle Diffie-Hellman využívá – jen místo barev používá čísla a místo míchání matematické operace, které jdou snadno jedním směrem, ale těžko zpět.</p>
+                </section>
+
+                <!-- Jak to funguje -->
+                <section class="info-panel how-it-works">
+                    <h3>📝 Jak to funguje krok za krokem</h3>
+                    
+                    <div class="step-detail">
+                        <div class="step-header">
+                            <span class="step-num">1</span>
+                            <strong>Veřejná dohoda</strong>
+                        </div>
+                        <p>Alice a Bob se dohodnou na dvou číslech: prvočíslo <code>p</code> a základ <code>g</code>. Tuhle dohodu může kdokoli odposlouchávat – není to tajemství! Je to jako ta „žlutá barva", kterou všichni znají.</p>
+                    </div>
+
+                    <div class="step-detail">
+                        <div class="step-header">
+                            <span class="step-num">2</span>
+                            <strong>Každý si vymyslí tajné číslo</strong>
+                        </div>
+                        <p>Alice si vymyslí tajné číslo <code>a</code> (třeba 6). Bob si vymyslí tajné číslo <code>b</code> (třeba 15). Tato čísla si nechají pro sebe – <em>nikdy je nikomu neprozradí!</em></p>
+                    </div>
+
+                    <div class="step-detail">
+                        <div class="step-header">
+                            <span class="step-num">3</span>
+                            <strong>„Smíchání" a výměna</strong>
+                        </div>
+                        <p>Každý „smíchá" veřejná čísla se svým tajným:</p>
+                        <ul>
+                            <li>Alice spočítá: <code>A = g<sup>a</sup> mod p</code> (základ umocněný na její tajné číslo, zbytek po dělení p)</li>
+                            <li>Bob spočítá: <code>B = g<sup>b</sup> mod p</code></li>
+                        </ul>
+                        <p>Výsledky A a B si navzájem pošlou. Útočník je vidí, ale nevadí to – je to jako ta „zelená" a „oranžová" barva, ze které nepozná původní tajné barvy.</p>
+                    </div>
+
+                    <div class="step-detail">
+                        <div class="step-header">
+                            <span class="step-num">4</span>
+                            <strong>Finální „domíchání"</strong>
+                        </div>
+                        <p>Každý vezme to, co dostal od druhého, a přidá své tajné číslo:</p>
+                        <ul>
+                            <li>Alice: <code>K = B<sup>a</sup> mod p</code> (Bobovo číslo umocněné na její tajné)</li>
+                            <li>Bob: <code>K = A<sup>b</sup> mod p</code> (Alicino číslo umocněné na jeho tajné)</li>
+                        </ul>
+                        <p><strong>A oba dostanou stejný výsledek K!</strong> To je ten sdílený tajný klíč, který teď mohou použít pro šifrování.</p>
+                    </div>
+                </section>
+
+                <!-- Proč to funguje -->
+                <section class="info-panel">
+                    <h3>🧮 Proč oba dostanou stejný výsledek?</h3>
+                    <p>Matematicky se stane tohle:</p>
+                    <div class="math-box">
+                        <p>Alice počítá: B<sup>a</sup> = (g<sup>b</sup>)<sup>a</sup> = g<sup>b×a</sup></p>
+                        <p>Bob počítá: A<sup>b</sup> = (g<sup>a</sup>)<sup>b</sup> = g<sup>a×b</sup></p>
+                    </div>
+                    <p>A protože <code>a × b = b × a</code> (násobení je komutativní), oba dostanou stejný výsledek!</p>
+                    <p>Je to jako s barvami: nezáleží na pořadí míchání. Žlutá + modrá + červená = žlutá + červená + modrá.</p>
+                </section>
+
+                <!-- Proč je to bezpečné -->
+                <section class="info-panel">
+                    <h3>🔒 Proč to útočník nezjistí?</h3>
+                    <p>Útočník vidí: <code>p</code>, <code>g</code>, <code>A</code> a <code>B</code>.</p>
+                    <p>Aby zjistil klíč K, musel by znát <code>a</code> nebo <code>b</code>.</p>
+                    <p>To znamená vyřešit rovnici: <code>g<sup>a</sup> mod p = A</code> → najít <code>a</code>.</p>
+                    <p>Tohle se nazývá <strong>problém diskrétního logaritmu</strong>.</p>
+                    <ul class="simple-list">
+                        <li>Pro malá čísla (jako v naší ukázce) to jde hádat.</li>
+                        <li>V praxi se používají čísla s <strong>600+ číslicemi</strong>.</li>
+                        <li>Na jejich prolomení by všechny počítače světa potřebovaly <strong>víc času, než je stáří vesmíru</strong>.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <!-- Simulace -->
+                <section class="simulation-section">
+                    <h2>🎮 Interaktivní simulace</h2>
+                    
+                    <div class="sim-instructions">
+                        <p><strong>Vyzkoušej si to!</strong> Zadej čísla do polí níže a sleduj, jak Alice a Bob krok za krokem vytvoří společný tajný klíč. Všimni si, že útočník vidí všechna čísla kromě tajných <code>a</code> a <code>b</code> – a přesto klíč nezjistí!</p>
+                    </div>
+
+                    <!-- Veřejné parametry -->
+                    <div class="public-params">
+                        <h4>📢 Krok 1: Veřejné parametry <span class="warning-badge">vidí všichni!</span></h4>
+                        <p class="param-explain">Alice a Bob se dohodnou na těchto číslech. Útočník je vidí – a to je v pořádku.</p>
+                        <div class="params-row">
+                            <div class="param-box">
+                                <label for="param-p">Prvočíslo p:</label>
+                                <input type="number" id="param-p" value="23" min="3">
+                                <small>Modulo pro výpočty</small>
+                            </div>
+                            <div class="param-box">
+                                <label for="param-g">Základ g:</label>
+                                <input type="number" id="param-g" value="5" min="2">
+                                <small>Číslo, které umocňujeme</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alice a Bob -->
+                    <div class="persons-row">
+                        <div class="person alice">
+                            <h4>👩‍💻 Alice</h4>
+                            <div class="secret-input">
+                                <label for="alice-secret">🔒 Krok 2 – Tajné číslo a:</label>
+                                <input type="number" id="alice-secret" value="6" min="1">
+                                <small>Tohle zná JEN Alice! Nikdy to nikomu neřekne.</small>
+                            </div>
+                            <div class="calc-box" id="alice-calc">
+                                <div class="calc-label">Krok 3 – Výpočet:</div>
+                                <div class="calc-line">A = g<sup>a</sup> mod p = <span id="alice-A">?</span></div>
+                                <div class="calc-label">Krok 4 – Finální klíč:</div>
+                                <div class="calc-line">K = B<sup>a</sup> mod p = <span id="alice-K">?</span></div>
+                            </div>
+                            <div class="result-box" id="alice-result">🔑 Klíč: ?</div>
+                        </div>
+
+                        <div class="person bob">
+                            <h4>👨‍💻 Bob</h4>
+                            <div class="secret-input">
+                                <label for="bob-secret">🔒 Krok 2 – Tajné číslo b:</label>
+                                <input type="number" id="bob-secret" value="15" min="1">
+                                <small>Tohle zná JEN Bob! Nikdy to nikomu neřekne.</small>
+                            </div>
+                            <div class="calc-box" id="bob-calc">
+                                <div class="calc-label">Krok 3 – Výpočet:</div>
+                                <div class="calc-line">B = g<sup>b</sup> mod p = <span id="bob-B">?</span></div>
+                                <div class="calc-label">Krok 4 – Finální klíč:</div>
+                                <div class="calc-line">K = A<sup>b</sup> mod p = <span id="bob-K">?</span></div>
+                            </div>
+                            <div class="result-box" id="bob-result">🔑 Klíč: ?</div>
+                        </div>
+                    </div>
+
+                    <!-- Ovládání -->
+                    <div class="controls">
+                        <button id="runBtn" class="btn-primary">▶️ Spustit výpočet</button>
+                        <button id="resetBtn" class="btn-secondary">🔄 Reset</button>
+                    </div>
+
+                    <!-- Výměna -->
+                    <div class="exchange-box" id="exchange-box">
+                        <h4>📤 Krok 3: Veřejná výměna</h4>
+                        <p class="exchange-explain">Alice pošle Bobovi své A, Bob pošle Alici své B. Tohle jde po nezabezpečeném kanálu – útočník to vidí!</p>
+                        <div class="exchange-visual">
+                            <span class="exchange-value alice-val">Alice → A = <strong id="ex-A">?</strong></span>
+                            <span class="exchange-arrow">⟷</span>
+                            <span class="exchange-value bob-val">Bob → B = <strong id="ex-B">?</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Výsledek -->
+                    <div class="final-result" id="final-result">
+                        <h4>🔑 Krok 4: Sdílený tajný klíč</h4>
+                        <p class="result-explain">Každý vzal číslo od druhého a umocnil ho na své tajné číslo. Výsledek:</p>
+                        <div class="keys-comparison">
+                            <div class="key-val alice-key">Alice spočítala: <strong id="final-alice">?</strong></div>
+                            <div class="key-val bob-key">Bob spočítal: <strong id="final-bob">?</strong></div>
+                        </div>
+                        <div class="match-status" id="match-status">⏳ Čeká na výpočet...</div>
+                    </div>
+                </section>
+
+                <!-- Útočník -->
+                <section class="info-panel attacker">
+                    <h3>🕵️ Pohled útočníka (Eva)</h3>
+                    <p>Eva odposlouchávala celou komunikaci mezi Alicí a Bobem. Co všechno ví?</p>
+                    <div class="attacker-grid">
+                        <div class="attacker-sees">
+                            <strong>👁️ Co Eva VIDÍ:</strong>
+                            <ul>
+                                <li>p = <span id="att-p">23</span></li>
+                                <li>g = <span id="att-g">5</span></li>
+                                <li>A = <span id="att-A">?</span> <small>(Alice poslala)</small></li>
+                                <li>B = <span id="att-B">?</span> <small>(Bob poslal)</small></li>
+                            </ul>
+                        </div>
+                        <div class="attacker-needs">
+                            <strong>❓ Co Eva POTŘEBUJE zjistit:</strong>
+                            <ul>
+                                <li>a = ??? <small>(tajné Alice)</small></li>
+                                <li>b = ??? <small>(tajné Boba)</small></li>
+                                <li>K = ??? <small>(sdílený klíč)</small></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="attacker-problem">
+                        <strong>Proč to Eva nedokáže?</strong>
+                        <p>Musela by vyřešit: <code>5<sup>a</sup> mod 23 = 8</code> → jaké je <code>a</code>?</p>
+                        <p>Pro naše malá čísla by to šlo hádat. Ale v praxi se používají čísla s 600 číslicemi. Na jejich prolomení by všechny počítače světa potřebovaly miliardy let!</p>
+                    </div>
+                </section>
+
+                <!-- Proč je to důležité -->
+                <section class="info-panel">
+                    <h3>🌍 Kde se to používá dnes?</h3>
+                    <p><strong>HTTPS (zámek v prohlížeči):</strong> Pokaždé, když navštívíš zabezpečený web, tvůj prohlížeč a server si pomocí podobného principu vytvoří sdílený klíč.</p>
+                    <p><strong>Messaging apps:</strong> WhatsApp, Signal a další používají varianty Diffie-Hellmana pro end-to-end šifrování.</p>
+                    <p><strong>VPN:</strong> Když se připojíš k VPN, vytváří se bezpečný tunel právě pomocí výměny klíčů.</p>
+                    <p class="note">Bez Diffie-Hellmana (1976) by internet, jak ho známe, nemohl existovat!</p>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            Simulátor pro výuku kryptografie | FF UK 2025/26
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kryptografie - Interaktivní ukázky</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card h2 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        .section-title {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+        
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kryptografie</h1>
+        <p class="subtitle">Interaktivní ukázky pro seminář</p>
+        
+        <p class="section-title">Steganografie</p>
+        <div class="cards">
+            <a href="lsb-steganografie/" class="card">
+                <div class="card-icon">🖼️</div>
+                <h2>LSB Steganografie</h2>
+                <p>Skryjte tajnou zprávu do obrázku pomocí techniky nejméně významného bitu. Vizualizace změněných pixelů.</p>
+            </a>
+        </div>
+        
+        <p class="section-title">Klasické šifry</p>
+        <div class="cards">
+            <a href="monoalfabeticka-substituce/" class="card">
+                <div class="card-icon">🔤</div>
+                <h2>Monoalfabetická substituce</h2>
+                <p>Prozkoumejte substituční šifru a vyzkoušejte si frekvenční analýzu pro její prolomení.</p>
+            </a>
+            
+            <a href="vigenere-simulator/" class="card">
+                <div class="card-icon">🔑</div>
+                <h2>Vigenèrova šifra</h2>
+                <p>Polyalfabetická šifra, která 300 let odolávala prolomení. Šifrujte a dešifrujte zprávy.</p>
+            </a>
+        </div>
+        
+        <p class="section-title">Moderní kryptografie</p>
+        <div class="cards">
+            <a href="diffie-hellman-simulace/" class="card">
+                <div class="card-icon">🤝</div>
+                <h2>Diffie-Hellman</h2>
+                <p>Simulace výměny klíčů - jak se dva lidé dohodnou na tajemství, i když je někdo odposlouchává.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
