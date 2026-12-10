@@ -176,10 +176,12 @@ function displaySteps(steps) {
         div.className = 'step' + (step.isLetter ? '' : ' space');
         
         if (step.isLetter) {
+            const sign = mode === 'encrypt' ? '+' : '−';
+            const displayedShift = step.shift === 0 ? '0' : sign + step.shift;
             div.innerHTML = `
                 <span class="original">${step.original}</span>
                 <span class="key-char">${step.keyChar}</span>
-                <span class="shift">+${step.shift}</span>
+                <span class="shift">${displayedShift}</span>
                 <span class="result">${step.result}</span>
             `;
             

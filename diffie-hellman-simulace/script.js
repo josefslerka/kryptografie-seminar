@@ -16,14 +16,14 @@ function modPow(base, exp, mod) {
 }
 
 function runSimulation() {
-    const p = parseInt(document.getElementById('param-p').value);
-    const g = parseInt(document.getElementById('param-g').value);
-    const a = parseInt(document.getElementById('alice-secret').value);
-    const b = parseInt(document.getElementById('bob-secret').value);
+    const p = document.getElementById('param-p').valueAsNumber;
+    const g = document.getElementById('param-g').valueAsNumber;
+    const a = document.getElementById('alice-secret').valueAsNumber;
+    const b = document.getElementById('bob-secret').valueAsNumber;
     
     // Validace
-    if (p < 2 || g < 2 || a < 1 || b < 1) {
-        alert('Všechny hodnoty musí být kladná čísla (p a g alespoň 2)');
+    if (![p, g, a, b].every(Number.isSafeInteger) || p < 2 || g < 2 || a < 1 || b < 1) {
+        alert('Zadejte kladná celá čísla. Pro p a g použijte alespoň 2.');
         return;
     }
     
@@ -67,11 +67,17 @@ function runSimulation() {
         matchStatus.textContent = '❌ Chyba – klíče se neshodují!';
     }
     
-    // Update útočníka
-    document.getElementById('att-p').textContent = p;
-    document.getElementById('att-g').textContent = g;
-    document.getElementById('att-A').textContent = A;
-    document.getElementById('att-B').textContent = B;
+    showEvasView(p, g, A, B);
+}
+
+function showEvasView(p, g, alicePublic, bobPublic) {
+    const values = { p, g, A: alicePublic, B: bobPublic };
+    for (const [label, value] of Object.entries(values)) {
+        document.getElementById('att-' + label).textContent = value;
+    }
+    for (const label of ['g', 'p', 'A']) {
+        document.getElementById('equation-' + label).textContent = values[label];
+    }
 }
 
 function resetSimulation() {
@@ -98,20 +104,16 @@ function resetSimulation() {
     matchStatus.className = 'match-status waiting';
     matchStatus.textContent = 'Čeká na výpočet...';
     
-    // Reset útočníka
-    document.getElementById('att-A').textContent = '?';
-    document.getElementById('att-B').textContent = '?';
+    const p = document.getElementById('param-p').value || '?';
+    const g = document.getElementById('param-g').value || '?';
+    showEvasView(p, g, '?', '?');
 }
 
 // Event listeners
 document.getElementById('runBtn').addEventListener('click', runSimulation);
 document.getElementById('resetBtn').addEventListener('click', resetSimulation);
 
-// Live update parametrů pro útočníka
-document.getElementById('param-p').addEventListener('input', function() {
-    document.getElementById('att-p').textContent = this.value || '?';
-});
-
-document.getElementById('param-g').addEventListener('input', function() {
-    document.getElementById('att-g').textContent = this.value || '?';
-});
+// Změněné zadání ještě nemá vypočtený výsledek.
+for (const id of ['param-p', 'param-g', 'alice-secret', 'bob-secret']) {
+    document.getElementById(id).addEventListener('input', resetSimulation);
+}

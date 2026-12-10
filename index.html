@@ -42,7 +42,7 @@
         
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 20px;
         }
         
@@ -100,7 +100,7 @@
         
         <p class="section-title">Steganografie</p>
         <div class="cards">
-            <a href="lsb-steganografie/" class="card">
+            <a href="lsb-steganografie/index.html" class="card">
                 <div class="card-icon">🖼️</div>
                 <h2>LSB Steganografie</h2>
                 <p>Skryjte tajnou zprávu do obrázku pomocí techniky nejméně významného bitu. Vizualizace změněných pixelů.</p>
@@ -109,13 +109,13 @@
         
         <p class="section-title">Klasické šifry</p>
         <div class="cards">
-            <a href="monoalfabeticka-substituce/" class="card">
+            <a href="monoalfabeticka-substituce/index.html" class="card">
                 <div class="card-icon">🔤</div>
                 <h2>Monoalfabetická substituce</h2>
                 <p>Prozkoumejte substituční šifru a vyzkoušejte si frekvenční analýzu pro její prolomení.</p>
             </a>
             
-            <a href="vigenere-simulator/" class="card">
+            <a href="vigenere-simulator/index.html" class="card">
                 <div class="card-icon">🔑</div>
                 <h2>Vigenèrova šifra</h2>
                 <p>Polyalfabetická šifra, která 300 let odolávala prolomení. Šifrujte a dešifrujte zprávy.</p>
@@ -124,10 +124,20 @@
         
         <p class="section-title">Moderní kryptografie</p>
         <div class="cards">
-            <a href="diffie-hellman-simulace/" class="card">
+            <a href="diffie-hellman-simulace/index.html" class="card">
                 <div class="card-icon">🤝</div>
                 <h2>Diffie-Hellman</h2>
                 <p>Simulace výměny klíčů - jak se dva lidé dohodnou na tajemství, i když je někdo odposlouchává.</p>
+            </a>
+            <a href="rsa-simulator/index.html" class="card">
+                <div class="card-icon" aria-hidden="true">✉️</div>
+                <h2>RSA krok za krokem</h2>
+                <p>Pošlete s Bobem písmeno A. Pak si vezměte Alicin klíč a zkuste sami otevřít druhý dopis.</p>
+            </a>
+            <a href="hash-simulator/index.html" class="card">
+                <div class="card-icon" aria-hidden="true">🔎</div>
+                <h2>Otisk zprávy · SHA-256</h2>
+                <p>Změňte částku ve zprávě o stipendiu a porovnejte oba otisky. Stejný pokus můžete udělat s celými soubory.</p>
             </a>
         </div>
     </div>

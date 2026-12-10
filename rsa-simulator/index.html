@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSA krok za krokem · Komu patří klíč?</title>
+    <link rel="stylesheet" href="../simulatory.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+    <a href="../index.html">← Kryptografie na semináři</a>
+    <h1>RSA krok za krokem</h1>
+    <p>Bob chce poslat Alici jediné písmeno. Projděte s nimi cestu dopisu. Pak si vezměte papír a zkuste další obálku otevřít sami.</p>
+</div></header>
+<main class="wrap">
+    <noscript>Pro výpočty zapněte v prohlížeči JavaScript.</noscript>
+    <nav class="modes" aria-label="Část simulátoru">
+        <a href="#priklad" id="guide-link" aria-current="page">Společný příklad s písmenem A</a>
+        <a href="#uloha" id="exercise-link">Vaše úloha s číslem 86</a>
+    </nav>
+    <section id="guide-panel" aria-label="Společný příklad">
+        <ol class="route" aria-label="Cesta dopisu">
+            <li><span>Bob</span><strong id="route-bob">Písmeno A</strong></li>
+            <li><span>Po síti</span><strong id="route-mail">Zatím nic</strong></li>
+            <li><span>Alice</span><strong id="route-alice">Chystá klíče</strong></li>
+        </ol>
+        <div class="panel">
+            <div class="toolbar">
+                <strong id="counter" aria-live="polite"></strong>
+                <div class="actions">
+                    <button id="back" type="button">← Zpět</button>
+                    <button id="next" type="button" class="primary">Další krok →</button>
+                </div>
+                <label for="jump">Přejít na krok <select id="jump"></select></label>
+            </div>
+            <progress id="progress" aria-label="Postup výpočtem" value="1" max="13"></progress>
+            <div class="stage" id="stage"></div>
+            <details><summary>Jak najít zbytek na obyčejné kalkulačce?</summary>
+                <p>Máte 29 knoflíků a sáčky po pěti. Po dělení 29 ÷ 5 vyjde 5,8, takže naplníte pět celých sáčků. Zůstane 29 − 5 × 5 = <strong>4</strong>. Zápis <strong>29 mod 5</strong> znamená právě tyto čtyři zbývající knoflíky.</p>
+                <p>U RSA udělejte totéž se sáčky po 187. Po dělení vezměte celou část výsledku, vynásobte ji 187 a součin odečtěte od původního čísla.</p>
+            </details>
+        </div>
+    </section>
+    <section id="exercise-panel" class="panel" aria-labelledby="exercise-title" hidden>
+        <h2 id="exercise-title">Alici přišlo 86</h2>
+        <p>V obálce je zašifrované písmeno. K dispozici máte stejnou dvojici klíčů jako v ukázce. Zvolte klíč, proveďte výpočet a přečtěte znak.</p>
+        <form id="answer">
+            <fieldset>
+                <legend>Jakým klíčem Alice otevře dopis?</legend>
+                <label class="choice"><input name="exponent" type="radio" value="7" required> Veřejným (187, 7)</label>
+                <label class="choice"><input name="exponent" type="radio" value="23" required> Soukromým (187, 23)</label>
+            </fieldset>
+            <p class="equation" id="attempt-equation">86<sup>?</sup> mod 187 = ?</p>
+            <p class="data-row" aria-label="Část tabulky ASCII"><span>65 = A</span><span>66 = B</span><span>67 = C</span><span>68 = D</span><span>69 = E</span><span>103 = g</span></p>
+            <div class="fields">
+                <label>Zbytek po dělení 187 <input name="number" type="number" min="0" max="186" step="1" required></label>
+                <label>Přečtený znak <input name="letter" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+            </div>
+            <div class="actions">
+                <button type="submit" class="primary">Ověřit výpočet</button>
+                <button type="button" id="retry">Nový pokus</button>
+            </div>
+        </form>
+        <p id="attempt-result" class="feedback" aria-live="polite"></p>
+        <button type="button" id="reverse" hidden>Znovu zašifrovat jako Bob →</button>
+        <p id="reverse-result" class="feedback" aria-live="polite"></p>
+        <details id="hint-one"><summary>Nápověda pro první násobení</summary>
+            <p>Zapište si 86 do prvního řádku. Další řádek získáte násobením 86 × 86 = 7 396. Odečtěte 39 celých skupin po 187. Zbývá 103. Se zbytkem pak můžete pracovat úplně stejně.</p>
+        </details>
+        <details id="hint-two"><summary>Porovnat tabulku zbytků pro zvolený klíč</summary><div id="hint-table"></div></details>
+        <details id="coincidence" hidden><summary>A co dopis s číslem 110?</summary><div id="coincidence-body"></div></details>
+    </section>
+</main>
+</body>
+</html>

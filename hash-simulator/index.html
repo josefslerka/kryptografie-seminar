@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Otisk zprávy · SHA-256</title>
+    <link rel="stylesheet" href="../simulatory.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+    <a href="../index.html">← Kryptografie na semináři</a>
+    <h1>Otisk zprávy</h1>
+    <p>Mezi studenty kolují dvě částky stipendia. Co udělá s otiskem jediná číslice? Zkuste i změnu, které si při čtení vůbec nevšimnete.</p>
+</div></header>
+<main class="wrap">
+    <noscript>Pro výpočet SHA-256 zapněte v prohlížeči JavaScript.</noscript>
+    <nav class="modes" aria-label="Co porovnat">
+        <a id="text-link" href="#texty" aria-current="page">Dva texty</a>
+        <a id="file-link" href="#soubory">Dva soubory</a>
+    </nav>
+    <section class="panel" aria-labelledby="mode-title">
+        <h2 id="mode-title">Dvě zprávy o stipendiu</h2>
+        <p id="mode-help" class="prose">Upravte jeden z textů. SHA-256 spočítá otisk z přesných bajtů zápisu UTF-8 včetně mezer a odřádkování.</p>
+        <div class="pair">
+            <section class="sample" aria-labelledby="label-a">
+                <label id="label-a" for="text-a">První zpráva</label>
+                <textarea id="text-a" rows="2" spellcheck="false">Stipendium 8000 Kč</textarea>
+                <input id="file-a" type="file" hidden>
+                <p id="size-a" class="small"></p>
+                <h3 class="hash-heading">Otisk SHA-256</h3>
+                <code class="digest" id="digest-a">Čeká na výpočet…</code>
+            </section>
+            <section class="sample" aria-labelledby="label-b">
+                <label id="label-b" for="text-b">Druhá zpráva</label>
+                <textarea id="text-b" rows="2" spellcheck="false">Stipendium 18000 Kč</textarea>
+                <input id="file-b" type="file" hidden>
+                <p id="size-b" class="small"></p>
+                <h3 class="hash-heading">Otisk SHA-256</h3>
+                <code class="digest" id="digest-b">Čeká na výpočet…</code>
+            </section>
+        </div>
+        <div class="actions" id="text-actions">
+            <button type="button" id="same">Zkopírovat první text do druhého</button>
+            <button type="button" id="space">Porovnat s mezerou navíc</button>
+            <button type="button" id="restore">Obnovit částky ze slajdu</button>
+        </div>
+        <div class="hash-result inset" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="comparison">Počítám otisky…</strong>
+            <p id="comparison-detail"></p>
+        </div>
+        <details><summary>Co přesně porovnáváme?</summary>
+            <p>Každý otisk SHA-256 má 256 bitů. Vidíte jej jako 64 šestnáctkových číslic. Změnu jediného bitu ve vstupu můžeme poznat i podle zcela jiného otisku.</p>
+            <p>Při dvou různých otiscích se data určitě liší. Kde se změnila částka, zjistíte přečtením obou dokumentů. Pro ověření původu kopie potřebujete srovnávací otisk získaný důvěryhodnou cestou od školy.</p>
+        </details>
+    </section>
+</main>
+</body>
+</html>

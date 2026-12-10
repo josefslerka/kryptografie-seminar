@@ -37,7 +37,7 @@
             <div class="section">
                 <h2>2. Napište tajnou zprávu</h2>
                 <textarea id="secret-message" placeholder="Napište zde svou tajnou zprávu..."></textarea>
-                <p class="char-count">Kapacita: <span id="capacity">0</span> znaků | Použito: <span id="used">0</span> znaků</p>
+                <p class="char-count">Použito <span id="used">0</span> z <span id="capacity">0</span> jednotek UTF-16. České písmeno zabere jednu jednotku, některá emoji dvě.</p>
             </div>
 
             <div class="section">
@@ -114,7 +114,7 @@
                 </div>
                 <div class="explanation-step">
                     <h3>4. Do LSB schováme zprávu</h3>
-                    <p>Každý znak zprávy převedeme na 8 bitů. Tyto bity postupně uložíme do LSB jednotlivých barevných složek pixelů.</p>
+                    <p>Prvních 32 bitů udává délku zprávy. Pak následuje text po 16bitových jednotkách UTF-16. Na každý pixel připadnou nejvýše tři bity zápisu.</p>
                 </div>
             </div>
             

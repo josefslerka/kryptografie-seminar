@@ -135,21 +135,22 @@ function loadImage(file, canvas, preview, info, callback) {
     reader.readAsDataURL(file);
 }
 
-// Update capacity display
+const LENGTH_BITS = 32;
+const UNIT_BITS = 16;
+
+function messageCapacity(image) {
+    const usableBits = image.width * image.height * 3 - LENGTH_BITS;
+    return Math.max(0, Math.floor(usableBits / UNIT_BITS));
+}
+
 function updateCapacity() {
-    if (originalImageData) {
-        // Each pixel has 3 usable channels (RGB, not A)
-        // Each character needs 8 bits
-        // We reserve 32 bits for message length
-        const totalBits = originalImageData.width * originalImageData.height * 3;
-        const maxChars = Math.floor((totalBits - 32) / 8);
-        capacitySpan.textContent = maxChars.toLocaleString();
-    }
+    capacitySpan.textContent = messageCapacity(originalImageData).toLocaleString('cs-CZ');
 }
 
 // Update used characters count
 secretMessage.addEventListener('input', () => {
     usedSpan.textContent = secretMessage.value.length;
+    resultSection.style.display = 'none';
 });
 
 // Encode message into image
@@ -165,15 +166,12 @@ encodeBtn.addEventListener('click', () => {
         return;
     }
     
-    // Check capacity
-    const totalBits = originalImageData.width * originalImageData.height * 3;
-    const neededBits = 32 + message.length * 8;
-    
-    if (neededBits > totalBits) {
-        alert('Zpráva je příliš dlouhá pro tento obrázek.');
+    const capacity = messageCapacity(originalImageData);
+    if (message.length > capacity) {
+        alert('Zpráva je příliš dlouhá. Kapacita obrázku v 16bitových jednotkách je ' + capacity + '.');
         return;
     }
-    
+
     // Create a copy of the image data
     const width = originalImageData.width;
     const height = originalImageData.height;
@@ -200,7 +198,7 @@ encodeBtn.addEventListener('click', () => {
     const messageBinary = textToBinary(message);
     
     // Create length prefix (32 bits)
-    const lengthBinary = message.length.toString(2).padStart(32, '0');
+    const lengthBinary = message.length.toString(2).padStart(LENGTH_BITS, '0');
     const fullBinary = lengthBinary + messageBinary;
     
     // Embed bits into LSB
@@ -246,19 +244,16 @@ function textToBinary(text) {
     for (let i = 0; i < text.length; i++) {
         const charCode = text.charCodeAt(i);
         // Use UTF-16 for Czech characters
-        binary += charCode.toString(2).padStart(16, '0');
+        binary += charCode.toString(2).padStart(UNIT_BITS, '0');
     }
     return binary;
 }
 
 function binaryToText(binary) {
     let text = '';
-    for (let i = 0; i < binary.length; i += 16) {
-        const byte = binary.substr(i, 16);
-        const charCode = parseInt(byte, 2);
-        if (charCode > 0) {
-            text += String.fromCharCode(charCode);
-        }
+    for (let i = 0; i < binary.length; i += UNIT_BITS) {
+        const unit = binary.slice(i, i + UNIT_BITS);
+        text += String.fromCharCode(parseInt(unit, 2));
     }
     return text;
 }
@@ -323,67 +318,24 @@ decodeBtn.addEventListener('click', () => {
     const ctx = canvasDecode.getContext('2d');
     const imageData = ctx.getImageData(0, 0, canvasDecode.width, canvasDecode.height);
     
-    // Extract bits from LSB
+    const capacity = messageCapacity(imageData);
     let binary = '';
-    let bitCount = 0;
-    
-    for (let i = 0; i < imageData.data.length; i++) {
-        // Skip alpha channel
+    let expectedBits = LENGTH_BITS;
+    for (let i = 0; i < imageData.data.length && binary.length < expectedBits; i++) {
         if ((i + 1) % 4 === 0) continue;
-        
         binary += (imageData.data[i] & 1).toString();
-        bitCount++;
-        
-        // We need at least 32 bits for length, then check if we have enough
-        if (bitCount === 32) {
-            const messageLength = parseInt(binary, 2);
-            if (messageLength > 100000 || messageLength < 0) {
-                decodedMessage.textContent = 'V tomto obrázku nebyla nalezena žádná skrytá zpráva.';
-                decodedSection.style.display = 'block';
-                return;
-            }
-        }
-        
-        if (bitCount > 32) {
-            const messageLength = parseInt(binary.substr(0, 32), 2);
-            const neededBits = 32 + messageLength * 16;
-            if (bitCount >= neededBits) {
-                break;
-            }
+        if (binary.length === LENGTH_BITS) {
+            const units = parseInt(binary, 2);
+            if (units > capacity) break;
+            expectedBits += units * UNIT_BITS;
         }
     }
-    
-    // Extract message
-    const lengthBits = binary.substr(0, 32);
-    const messageLength = parseInt(lengthBits, 2);
-    
-    if (messageLength > 0 && messageLength < 100000) {
-        const messageBits = binary.substr(32, messageLength * 16);
-        const message = binaryToText(messageBits);
-        decodedMessage.textContent = message;
+
+    if (expectedBits > LENGTH_BITS && binary.length === expectedBits) {
+        decodedMessage.textContent = binaryToText(binary.slice(LENGTH_BITS));
     } else {
-        decodedMessage.textContent = 'V tomto obrázku nebyla nalezena žádná skrytá zpráva.';
+        decodedMessage.textContent = 'V tomto obrázku není úplná zpráva v tomto formátu.';
     }
-    
     decodedSection.style.display = 'block';
     decodedSection.scrollIntoView({ behavior: 'smooth' });
 });
-
-// Update the capacity calculation to use 16 bits per character
-function updateCapacity() {
-    if (originalImageData) {
-        const totalBits = originalImageData.width * originalImageData.height * 3;
-        const maxChars = Math.floor((totalBits - 32) / 16); // 16 bits per char for UTF-16
-        capacitySpan.textContent = maxChars.toLocaleString();
-    }
-}
-
-// Also update the textToBinary to handle this properly
-function textToBinary(text) {
-    let binary = '';
-    for (let i = 0; i < text.length; i++) {
-        const charCode = text.charCodeAt(i);
-        binary += charCode.toString(2).padStart(16, '0');
-    }
-    return binary;
-}
